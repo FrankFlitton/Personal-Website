@@ -66,7 +66,9 @@ moving the card moves the piece in 3D.
   people in from across the gallery.
 - A Kinect trigger detects when someone walks up and starts the experience.
 
-<Img src="/img/projects/arpeleum/kiosk-render.jpg" alt="Kiosk concept renders: a screen and card table, with a pyramid hologram projector mounted on top." />
+<Img src="/img/projects/arpeleum/installed-dinosaur-room.jpg" alt="Puzzle Pit installed in the museum's dinosaur room, beside the Albertosaurus skeleton." />
+
+<Img src="/img/projects/arpeleum/kiosk-render.jpg" alt="The concept renders it started from: a screen and card table, with a pyramid hologram projector mounted on top." />
 
 The cards are the interface, so they had to work twice: as bold, collectible
 objects a kid wants to pick up, and as high-contrast targets the camera can
@@ -190,6 +192,9 @@ gallery lighting, then revised until tracking was reliable in the actual space.
 ## Outcome
 
 - Shipped an AR puzzle kiosk, an AR dinosaur viewer and a water cycle app.
+- Puzzle Pit was installed in the museum's dinosaur room, beside the
+  Albertosaurus, and appears in the museum's
+  [virtual tour](https://storage.net-fs.com/hosting/6282594/0/).
 - In 2017 the codebase and assets were handed to a new student team at the
   museum.
 
