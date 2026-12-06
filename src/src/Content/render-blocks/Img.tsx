@@ -39,7 +39,13 @@ const FRAME_CLASSES = [
 
 const isSet = (v?: boolean | string) => v === true || v === "" || v === "true";
 
-export const Img = ({ alt, framed, tall, className = "", ...props }: ImgProps) => {
+export const Img = ({
+  alt,
+  framed,
+  tall,
+  className = "",
+  ...props
+}: ImgProps) => {
   const isFramed = isSet(framed);
   const isTall = isSet(tall);
 
@@ -49,25 +55,20 @@ export const Img = ({ alt, framed, tall, className = "", ...props }: ImgProps) =
     ? "max-h-[80vh] w-auto mx-auto block"
     : "w-full inline-block";
 
+  // <figure> is the outermost element on purpose: wrapping it in <p> is
+  // invalid HTML, so the browser re-parents it and React hydration fails.
   return (
-    <p>
-      <figure>
-        <Image
-          {...props}
-          alt={alt ? alt : ""}
-          width={500}
-          height={500}
-          className={[
-            sizing,
-            "mb-4",
-            isFramed ? FRAME_CLASSES : "",
-            className,
-          ]
-            .filter(Boolean)
-            .join(" ")}
-        />
-        {alt && <figcaption>{alt}</figcaption>}
-      </figure>
-    </p>
+    <figure>
+      <Image
+        {...props}
+        alt={alt ? alt : ""}
+        width={500}
+        height={500}
+        className={[sizing, "mb-4", isFramed ? FRAME_CLASSES : "", className]
+          .filter(Boolean)
+          .join(" ")}
+      />
+      {alt && <figcaption>{alt}</figcaption>}
+    </figure>
   );
 };

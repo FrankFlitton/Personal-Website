@@ -12,8 +12,9 @@ import { Code as code } from "./render-blocks/Code";
 import { Mermaid } from "./render-blocks/Mermaid";
 import { UserJourney } from "./render-blocks/UserJourney";
 import { UserJourneyMap } from "./render-blocks/UserJourneyMap";
+import { Carousel } from "./render-blocks/Carousel";
 
-const components = { YouTube, IFrame, Img, Gist, pre, NPM, hr, code, Mermaid, UserJourney, UserJourneyMap };
+const components = { YouTube, IFrame, Img, Gist, pre, NPM, hr, code, Mermaid, UserJourney, UserJourneyMap, Carousel };
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
