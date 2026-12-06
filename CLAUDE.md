@@ -46,6 +46,7 @@ npm run lint
   - `<YouTube id="video-id" />` - Video embeds
   - `<Gist id="gist-id" />` - GitHub Gist iframes (renders via `/gist/?gist={id}`)
   - `<IFrame>`, `<Img>` with dialog slider integration
+  - `<Carousel images={[{ src, alt }]} caption="..." height={420} />` - Horizontal scroll-snap image strip (arrows, dots, active-slide caption). Images stay in the DOM, so clicks open the shared lightbox. Use it for sets of like images (marker cards, phone screenshots, wireframe pages) instead of stacking `<Img>`s.
   - `<Mermaid chart="..." title="..." />` - Inline diagram (any mermaid syntax)
   - `<UserJourney title="..." actor="..." sections={[...]} />` - Mermaid-based simple journey diagram
   - `<UserJourneyMap persona={...} expectations={[...]} phases={[...]} />` - Rich custom journey map with persona card, phase columns, and SVG sentiment chart
