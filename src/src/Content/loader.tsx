@@ -5,13 +5,20 @@ import { join } from "path";
 import { parse } from "yaml";
 import remarkGfm from "remark-gfm";
 
+// next-mdx-remote v6 strips JS expressions by default, which would blank props
+// like `images={[...]}`. Content is first-party (committed to this repo), so allow it.
+const serializeOptions = {
+  blockJS: false,
+  mdxOptions: { remarkPlugins: [remarkGfm] },
+};
+
 export async function MDLoadFile<T>(path: string) {
   const readFile = readFileSync(join(process.cwd(), path), "utf8");
 
   const fileName = path.split("/").pop() ?? "";
 
   if (!readFile.trim().startsWith("---")) {
-    const mdxSource = await serialize(readFile, { mdxOptions: { remarkPlugins: [remarkGfm] } });
+    const mdxSource = await serialize(readFile, serializeOptions);
     const doc: MDXDocument<null> = {
       id: fileName,
       data: null,
@@ -29,7 +36,7 @@ export async function MDLoadFile<T>(path: string) {
   const data: T = parse(yamlString);
 
   const contentSource = readLines.slice(yamlEndIndex + 1).join("\n");
-  const mdxSource = await serialize(contentSource, { mdxOptions: { remarkPlugins: [remarkGfm] } });
+  const mdxSource = await serialize(contentSource, serializeOptions);
 
   const doc: MDXDocument<T> = {
     id: fileName,
