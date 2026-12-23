@@ -39,7 +39,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
 
   let longDescription = null;
   if (project) {
-    longDescription = await serialize(project?.data?.longDescription);
+    longDescription = await serialize(project?.data?.longDescription, { blockJS: false });
   }
 
   return {
